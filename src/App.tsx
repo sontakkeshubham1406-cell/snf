@@ -11,6 +11,7 @@ import { ClientProofingPortal } from './components/ClientProofingPortal';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { AboutGearSection } from './components/AboutGearSection';
 import { ContactSection } from './components/ContactSection';
+import { BookingInquiryModal } from './components/BookingInquiryModal';
 import { Footer } from './components/Footer';
 
 // Admin Components
@@ -47,6 +48,7 @@ export function App() {
   const [selectedPhoto, setSelectedPhoto] = useState<MediaItem | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<MediaItem | null>(null);
   const [selectedPresetService, setSelectedPresetService] = useState<string>('');
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
   // Admin State
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
@@ -167,6 +169,7 @@ export function App() {
         <Hero
           settings={settings}
           onOpenShowreel={() => setSelectedVideo(showreelVideoItem)}
+          onOpenBookingModal={() => setIsBookingModalOpen(true)}
         />
 
         {/* Master Portfolio Gallery */}
@@ -243,6 +246,13 @@ export function App() {
           onClose={() => setSelectedVideo(null)}
         />
       )}
+
+      {/* Book Now Inquiry Pop-up Modal */}
+      <BookingInquiryModal
+        isOpen={isBookingModalOpen}
+        onClose={() => setIsBookingModalOpen(false)}
+        onAddInquiry={handleAddInquiry}
+      />
 
       {/* Admin Login PIN Modal */}
       {isAdminModalOpen && !isAdminActive && (

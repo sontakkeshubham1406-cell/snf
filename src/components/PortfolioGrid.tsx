@@ -172,28 +172,21 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                     loading="lazy"
                   />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-                    <span className="px-3 py-1 rounded-full bg-[#e7d9d1]/90 backdrop-blur-md border border-[#8b0101]/20 text-[10px] uppercase font-bold tracking-wider text-[#8b0101] flex items-center gap-1.5 shadow-sm">
-                      {item.type === 'video' ? (
-                        <>
-                          <Video className="w-3 h-3 text-[#8b0101]" />
-                          <span>4K Film</span>
-                        </>
-                      ) : (
-                        <>
-                          <Camera className="w-3 h-3 text-[#8b0101]" />
-                          <span>Fine Art Stills</span>
-                        </>
-                      )}
-                    </span>
-
-                    {item.videoDuration && (
-                      <span className="px-2.5 py-1 rounded-full crimson-gradient-bg text-white text-[10px] font-extrabold font-mono shadow-sm">
-                        {item.videoDuration}
+                  {/* Top Badges (Videos only — no camera watermark on photo posts) */}
+                  {item.type === 'video' && (
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
+                      <span className="px-3 py-1 rounded-full bg-[#e7d9d1]/90 backdrop-blur-md border border-[#8b0101]/20 text-[10px] uppercase font-bold tracking-wider text-[#8b0101] flex items-center gap-1.5 shadow-sm">
+                        <Video className="w-3 h-3 text-[#8b0101]" />
+                        <span>4K Film</span>
                       </span>
-                    )}
-                  </div>
+
+                      {item.videoDuration && (
+                        <span className="px-2.5 py-1 rounded-full crimson-gradient-bg text-white text-[10px] font-extrabold font-mono shadow-sm">
+                          {item.videoDuration}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   {/* Play Button Overlay for Videos */}
                   {item.type === 'video' && (

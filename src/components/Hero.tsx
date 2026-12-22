@@ -5,9 +5,10 @@ import type { SiteSettings } from '../types';
 interface HeroProps {
   settings: SiteSettings;
   onOpenShowreel: () => void;
+  onOpenBookingModal: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ settings }) => {
+export const Hero: React.FC<HeroProps> = ({ settings, onOpenBookingModal }) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-grid-pattern film-grain">
       {/* Glow Effects */}
@@ -28,7 +29,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
         </div>
 
         {/* Main Hero Title */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-syne font-extrabold text-[#2b0808] tracking-tight leading-tight max-w-4xl mx-auto mb-6 uppercase">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-vogue font-bold text-[#2b0808] tracking-wide leading-tight max-w-4xl mx-auto mb-6 uppercase">
           <span className="block sm:inline">SWAROOP NAIK</span>{' '}
           <span className="gold-gradient-text block sm:inline">FILMS</span>
         </h1>
@@ -48,15 +49,16 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
             Explore Portfolio
           </a>
 
-          <a
-            href="#contact"
-            className="w-full sm:w-auto px-8 py-4 rounded-full font-syne font-bold text-sm uppercase tracking-wider text-[#2b0808] bg-white/90 hover:bg-white border border-[#8b0101]/30 hover:border-[#8b0101] transition-all flex items-center justify-center gap-3 shadow-md group"
+          <button
+            type="button"
+            onClick={onOpenBookingModal}
+            className="w-full sm:w-auto px-8 py-4 rounded-full font-syne font-bold text-sm uppercase tracking-wider text-[#2b0808] bg-white/90 hover:bg-white border border-[#8b0101]/30 hover:border-[#8b0101] transition-all flex items-center justify-center gap-3 shadow-md group cursor-pointer"
           >
             <div className="w-7 h-7 rounded-full bg-[#8b0101]/10 flex items-center justify-center group-hover:bg-[#8b0101] transition-colors">
               <CalendarCheck className="w-3.5 h-3.5 text-[#8b0101] group-hover:text-white" />
             </div>
             Book Now Inquiry
-          </a>
+          </button>
         </div>
 
         {/* Highlight Stats Banner - Client updated stats: 100+ Weddings, Gears We Have, 100% Client Proofed */}

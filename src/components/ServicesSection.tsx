@@ -53,7 +53,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ services, onSe
                 <div className="mb-8 pb-6 border-b border-[#8b0101]/15">
                   <span className="text-[#6b4b4b] text-xs block uppercase tracking-wider font-bold mb-1">Package Price</span>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-syne font-extrabold text-[#8b0101]">{pkg.price}</span>
+                    <span className="text-4xl font-heading-bold font-bold text-[#8b0101]">{pkg.price}</span>
                   </div>
                 </div>
 

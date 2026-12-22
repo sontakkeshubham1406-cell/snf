@@ -8,7 +8,8 @@
     --color-cream-dark: #dfcfc6;
     --color-text-dark: #2b0808;
     --color-text-body: #4a2929;
-    --font-heading: 'Syne', sans-serif;
+    --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-vogue: 'Bodoni Moda', 'Didot', 'Bodoni MT', 'Times New Roman', serif;
     --font-serif: 'Cormorant Garamond', serif;
     --font-body: 'Plus Jakarta Sans', sans-serif;
   }
@@ -20,8 +21,13 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .font-syne {
+  h1, h2, h3, h4, .font-syne, .font-heading-bold {
     font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .font-vogue {
+    font-family: var(--font-vogue);
   }
 
   .font-serif-luxury {
