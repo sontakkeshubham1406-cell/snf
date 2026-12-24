@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Lock, Menu, X, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Lock, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import type { SiteSettings } from '../types';
 
 interface NavbarProps {
@@ -22,141 +22,199 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 60);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Color Grading', href: '#color-grading' },
-    { name: 'Services & Rates', href: '#services' },
-    { name: 'Client Proofing', href: '#proofing' },
-    { name: 'Gears & Bio', href: '#about' },
-    { name: 'Contact', href: '#contact' }
+    { name: 'Stories', href: '#stories' },
+    { name: 'Gallery', href: '#portfolio' },
+    { name: 'Films', href: '#showreel' },
+    { name: 'Packages', href: '#services' },
+    { name: 'Proofing', href: '#proofing' },
+    { name: 'About', href: '#about' }
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#e7d9d1]/90 backdrop-blur-md border-b border-[#8b0101]/15 py-3 shadow-xl shadow-[#8b0101]/5'
-          : 'bg-gradient-to-b from-[#e7d9d1]/90 via-[#e7d9d1]/40 to-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Logo Only */}
-          <a href="#" className="flex items-center group">
-            <img 
-              src="/logo.png" 
-              alt={settings.brandName} 
-              className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(139,1,1,0.2)]" 
-            />
-          </a>
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+          isScrolled
+            ? 'bg-[#e7d9d1]/92 backdrop-blur-md border-b border-[#8b0101]/15 py-3 text-[#2b0808] shadow-sm'
+            : 'bg-gradient-to-b from-[#2b0808]/65 via-[#2b0808]/20 to-transparent py-5 sm:py-6 text-[#e7d9d1]'
+        }`}
+      >
+        <div className="max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="flex items-center justify-between gap-4">
+            {/* Brand Logo */}
+            <a href="#home" className="flex items-center group shrink-0" aria-label={settings.brandName}>
+              <img
+                src="/logo.png"
+                alt={settings.brandName}
+                className={`h-11 sm:h-13 md:h-14 w-auto object-contain transition-all duration-300 group-hover:opacity-80 ${
+                  isScrolled ? '' : 'brightness-0 invert opacity-95'
+                }`}
+              />
+            </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-4 xl:space-x-6 whitespace-nowrap">
+            {/* Centered Editorial Navigation */}
+            <nav className="hidden lg:flex items-center gap-8 xl:gap-11 whitespace-nowrap">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`text-[11px] uppercase tracking-[0.2em] font-medium transition-opacity duration-300 hover:opacity-60 relative py-1 ${
+                    isScrolled ? 'text-[#2b0808]' : 'text-[#e7d9d1]'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+
+            {/* Right Actions */}
+            <div className="flex items-center gap-3 sm:gap-4">
+              {isAdmin ? (
+                <div className="hidden sm:flex items-center gap-2">
+                  <button
+                    onClick={onOpenAdmin}
+                    className={`px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wider font-semibold border flex items-center gap-2 transition-all ${
+                      isScrolled
+                        ? 'bg-[#8b0101]/10 text-[#8b0101] border-[#8b0101]/30 hover:bg-[#8b0101]/20'
+                        : 'bg-[#e7d9d1]/15 text-[#e7d9d1] border-[#e7d9d1]/40 hover:bg-[#e7d9d1]/25'
+                    }`}
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>Admin</span>
+                    {unreadInquiriesCount > 0 && (
+                      <span className="bg-[#8b0101] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                        {unreadInquiriesCount}
+                      </span>
+                    )}
+                  </button>
+                  <button
+                    onClick={onLogoutAdmin}
+                    className="text-[11px] uppercase tracking-wider opacity-75 hover:opacity-100 transition-opacity"
+                  >
+                    Exit
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={onOpenAdmin}
+                  className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border transition-all ${
+                    isScrolled
+                      ? 'border-[#8b0101]/25 text-[#2b0808] hover:border-[#8b0101] hover:text-[#8b0101]'
+                      : 'border-[#e7d9d1]/35 text-[#e7d9d1] hover:bg-[#e7d9d1]/15'
+                  }`}
+                  title="Studio Admin Dashboard"
+                  aria-label="Admin Dashboard Login"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              <a
+                href="#contact"
+                className={`ed-pill border ${
+                  isScrolled
+                    ? 'border-[#8b0101] bg-[#8b0101] text-[#e7d9d1] hover:bg-[#2b0808] hover:border-[#2b0808]'
+                    : 'border-[#e7d9d1]/60 text-[#e7d9d1] hover:bg-[#e7d9d1] hover:text-[#2b0808]'
+                }`}
+              >
+                <span>Enquire</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+
+              {/* Minimal 2-bar Editorial Menu Trigger */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden flex flex-col items-end justify-center gap-1.5 w-10 h-10 p-2 focus:outline-none"
+                aria-label="Toggle Menu"
+                aria-expanded={mobileMenuOpen}
+              >
+                <span
+                  className={`block h-[1.5px] w-6 transition-all duration-300 ${
+                    isScrolled ? 'bg-[#2b0808]' : 'bg-[#e7d9d1]'
+                  }`}
+                />
+                <span
+                  className={`block h-[1.5px] w-4 transition-all duration-300 ${
+                    isScrolled ? 'bg-[#2b0808]' : 'bg-[#e7d9d1]'
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Fullscreen Editorial Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 bg-[#2b0808] text-[#e7d9d1] flex flex-col justify-between p-6 sm:p-10">
+          <div className="flex items-center justify-between">
+            <img
+              src="/logo.png"
+              alt={settings.brandName}
+              className="h-11 w-auto object-contain brightness-0 invert opacity-95"
+            />
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-11 h-11 rounded-full border border-[#e7d9d1]/35 flex items-center justify-center text-2xl leading-none hover:bg-[#e7d9d1] hover:text-[#2b0808] transition-colors"
+              aria-label="Close Menu"
+            >
+              ×
+            </button>
+          </div>
+
+          <nav className="flex flex-col items-center justify-center gap-4 my-auto">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-[11px] xl:text-xs uppercase tracking-wider xl:tracking-widest text-[#2b0808]/85 hover:text-[#8b0101] transition-colors py-1 font-bold relative group"
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-vogue text-4xl sm:text-5xl tracking-tight text-[#e7d9d1] hover:italic hover:text-white transition-all"
               >
                 {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#8b0101] transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-vogue italic text-4xl sm:text-5xl tracking-tight text-[#e7d9d1] underline underline-offset-8 decoration-[#8b0101] mt-2"
+            >
+              Enquire Now
+            </a>
           </nav>
 
-          {/* Action Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
-            {isAdmin ? (
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={onOpenAdmin}
-                  className="relative px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#8b0101]/10 text-[#8b0101] border border-[#8b0101]/30 flex items-center gap-2 hover:bg-[#8b0101]/20 transition-all"
-                >
-                  <ShieldCheck className="w-4 h-4 text-[#8b0101]" />
-                  Admin Portal Active
-                  {unreadInquiriesCount > 0 && (
-                    <span className="bg-[#8b0101] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
-                      {unreadInquiriesCount}
-                    </span>
-                  )}
-                </button>
-                <button
-                  onClick={onLogoutAdmin}
-                  className="px-3 py-1.5 text-xs text-[#6b4b4b] hover:text-[#8b0101] transition-colors font-semibold"
-                >
-                  Exit Admin
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={onOpenAdmin}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2b0808] bg-white/70 hover:bg-white border border-[#8b0101]/20 hover:border-[#8b0101]/50 flex items-center gap-1.5 transition-all shadow-sm"
-                title="Admin Dashboard Login"
-              >
-                <Lock className="w-3.5 h-3.5 text-[#8b0101]" />
-                Admin Dashboard
-              </button>
-            )}
-
-            <a
-              href="#contact"
-              className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-white crimson-gradient-bg hover:brightness-110 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-[#8b0101]/20 flex items-center gap-1.5"
-            >
-              Book Shoot
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {/* Mobile menu trigger */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center justify-between border-t border-[#e7d9d1]/20 pt-5 text-[11px] uppercase tracking-[0.2em]">
+            <span className="opacity-75">{settings.location}</span>
             <button
-              onClick={onOpenAdmin}
-              className="p-2 text-[#8b0101] hover:text-[#5c0000] focus:outline-none"
-              title="Admin Login"
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAdmin();
+              }}
+              className="flex items-center gap-1.5 opacity-80 hover:opacity-100"
             >
-              <Lock className="w-5 h-5" />
+              <Lock className="w-3.5 h-3.5" />
+              <span>Studio Admin</span>
             </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-[#2b0808] hover:text-[#8b0101] focus:outline-none"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#e7d9d1]/98 border-b border-[#8b0101]/20 px-4 pt-4 pb-6 space-y-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm uppercase tracking-wider text-[#2b0808] hover:text-[#8b0101] py-2 border-b border-[#8b0101]/10 font-bold"
-            >
-              {link.name}
-            </a>
-          ))}
-          <div className="pt-3 flex flex-col gap-2">
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white crimson-gradient-bg"
-            >
-              Book A Shoot
-            </a>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 };

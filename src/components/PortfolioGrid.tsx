@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Camera, Video, Play, Eye, Heart, Search, Sparkles, MapPin } from 'lucide-react';
+import { Camera, Video, Play, Heart, Search, MapPin, ArrowUpRight } from 'lucide-react';
 import type { MediaItem, Category } from '../types';
 
 interface PortfolioGridProps {
@@ -30,11 +30,8 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
 
   const filteredItems = useMemo(() => {
     return mediaItems.filter((item) => {
-      // Category match
       const categoryMatch = selectedCategory === 'All' || item.category === selectedCategory;
-      // Type match
       const typeMatch = mediaTypeFilter === 'all' || item.type === mediaTypeFilter;
-      // Search match
       const searchLower = searchQuery.toLowerCase();
       const searchMatch =
         !searchQuery ||
@@ -49,39 +46,35 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
   }, [mediaItems, selectedCategory, mediaTypeFilter, searchQuery]);
 
   return (
-    <section id="portfolio" className="py-24 bg-[#e7d9d1] relative z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#8b0101]/15 pb-8">
+    <section id="portfolio" className="py-24 sm:py-32 bg-[#e7d9d1] relative z-10">
+      <div className="max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#8b0101]/20 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 text-[#8b0101] text-xs font-bold uppercase tracking-widest mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#8b0101]" />
-              <span>Selected Portfolio Works</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-syne font-bold text-[#2b0808] tracking-tight">
-              PORTFOLIO & <span className="gold-gradient-text">CINEMA</span>
+            <p className="ed-label text-[#8b0101] mb-3">Curated Archive</p>
+            <h2 className="font-vogue font-normal text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[1.02] text-[#2b0808]">
+              Photo <em className="italic font-normal text-[#8b0101]">Gallery.</em>
             </h2>
           </div>
 
-          <p className="text-[#4a2929] text-sm max-w-md mt-4 md:mt-0 font-normal">
-            Explore curated high-resolution photography and 4K cinema films across weddings, editorial fashion, and commercial commissions.
+          <p className="text-[#4a2929] text-sm sm:text-base max-w-md leading-relaxed">
+            Intimate wedding ceremonies, bridal portraiture, and milestone celebrations — click any frame to view in full resolution.
           </p>
         </div>
 
-        {/* Filters Bar */}
+        {/* Minimal Editorial Filter Bar */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10">
-          
-          {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {/* Category Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                className={`px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                   selectedCategory === cat
-                    ? 'crimson-gradient-bg text-white shadow-md shadow-[#8b0101]/25'
-                    : 'bg-white/80 text-[#2b0808] hover:bg-white border border-[#8b0101]/20 shadow-sm'
+                    ? 'bg-[#2b0808] text-[#e7d9d1] border-[#2b0808]'
+                    : 'bg-transparent text-[#2b0808] border-[#8b0101]/25 hover:border-[#8b0101]'
                 }`}
               >
                 {cat}
@@ -89,178 +82,162 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
             ))}
           </div>
 
-          {/* Controls Right: Search + Type Filter */}
+          {/* Search & Media Type Toggle */}
           <div className="flex flex-wrap items-center gap-3">
-            
-            {/* Search Input */}
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8b0101]/60" />
+            <div className="relative flex-1 sm:w-56">
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8b0101]/60" />
               <input
                 type="text"
-                placeholder="Search camera, gear, city..."
+                placeholder="Search couple, city, gear..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white/90 border border-[#8b0101]/25 rounded-full pl-9 pr-4 py-1.5 text-xs text-[#2b0808] placeholder-[#6b4b4b] focus:outline-none focus:border-[#8b0101] shadow-sm transition-colors"
+                className="w-full bg-transparent border border-[#8b0101]/25 rounded-full pl-9 pr-4 py-2 text-xs text-[#2b0808] placeholder-[#6b4b4b] focus:outline-none focus:border-[#8b0101] transition-colors"
               />
             </div>
 
-            {/* Photo vs Video Filter Buttons */}
-            <div className="flex items-center bg-white/90 p-1 rounded-full border border-[#8b0101]/20 shadow-sm">
+            <div className="flex items-center p-1 rounded-full border border-[#8b0101]/25">
               <button
+                type="button"
                 onClick={() => setMediaTypeFilter('all')}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition-colors ${
-                  mediaTypeFilter === 'all' ? 'crimson-gradient-bg text-white' : 'text-[#4a2929] hover:text-[#8b0101]'
+                className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold transition-colors cursor-pointer ${
+                  mediaTypeFilter === 'all' ? 'bg-[#8b0101] text-[#e7d9d1]' : 'text-[#4a2929] hover:text-[#2b0808]'
                 }`}
               >
                 All
               </button>
               <button
+                type="button"
                 onClick={() => setMediaTypeFilter('photo')}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 transition-colors ${
-                  mediaTypeFilter === 'photo' ? 'crimson-gradient-bg text-white' : 'text-[#4a2929] hover:text-[#8b0101]'
+                className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+                  mediaTypeFilter === 'photo' ? 'bg-[#8b0101] text-[#e7d9d1]' : 'text-[#4a2929] hover:text-[#2b0808]'
                 }`}
               >
                 <Camera className="w-3 h-3" />
-                Photos
+                Stills
               </button>
               <button
+                type="button"
                 onClick={() => setMediaTypeFilter('video')}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 transition-colors ${
-                  mediaTypeFilter === 'video' ? 'crimson-gradient-bg text-white' : 'text-[#4a2929] hover:text-[#8b0101]'
+                className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+                  mediaTypeFilter === 'video' ? 'bg-[#8b0101] text-[#e7d9d1]' : 'text-[#4a2929] hover:text-[#2b0808]'
                 }`}
               >
                 <Video className="w-3 h-3" />
-                Videos
+                Films
               </button>
             </div>
           </div>
         </div>
 
-        {/* Media Grid */}
+        {/* Tight-Gutter Editorial Photo Wall */}
         {filteredItems.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-16 text-center max-w-lg mx-auto my-12 shadow-md">
-            <Search className="w-12 h-12 text-[#8b0101]/40 mx-auto mb-4" />
-            <h3 className="text-xl font-syne font-bold text-[#2b0808] mb-2">No Matching Works Found</h3>
+          <div className="border border-[#8b0101]/20 p-16 text-center max-w-lg mx-auto my-12">
+            <Search className="w-10 h-10 text-[#8b0101]/40 mx-auto mb-4" />
+            <h3 className="text-2xl font-vogue text-[#2b0808] mb-2">No Frames Found</h3>
             <p className="text-[#4a2929] text-sm mb-6">
-              Try adjusting your search keywords or switching category filters.
+              Try clearing your search or choosing another collection.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSelectedCategory('All');
                 setMediaTypeFilter('all');
                 setSearchQuery('');
               }}
-              className="px-6 py-2.5 rounded-full crimson-gradient-bg text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-colors shadow-md"
+              className="ed-pill bg-[#8b0101] text-[#e7d9d1] hover:bg-[#2b0808] cursor-pointer"
             >
-              Reset All Filters
+              Reset Filters
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
             {filteredItems.map((item) => (
-              <div
+              <article
                 key={item.id}
-                className="group relative bg-white/90 rounded-2xl overflow-hidden border border-[#8b0101]/15 hover:border-[#8b0101]/60 transition-all duration-500 shadow-md hover:shadow-xl cursor-pointer"
                 onClick={() => (item.type === 'video' ? onSelectVideo(item) : onSelectPhoto(item))}
+                className="group relative overflow-hidden bg-[#2b0808] cursor-zoom-in"
               >
-                {/* Image / Thumbnail Container */}
-                <div className="relative aspect-[4/3] sm:aspect-[3/4] overflow-hidden bg-[#2b0808]">
+                <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={item.type === 'video' ? (item.thumbnailUrl || item.url) : item.url}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 group-hover:brightness-95"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
                   />
 
-                  {/* Top Badges (Videos only — no camera watermark on photo posts) */}
+                  {/* Video Badges */}
                   {item.type === 'video' && (
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-                      <span className="px-3 py-1 rounded-full bg-[#e7d9d1]/90 backdrop-blur-md border border-[#8b0101]/20 text-[10px] uppercase font-bold tracking-wider text-[#8b0101] flex items-center gap-1.5 shadow-sm">
-                        <Video className="w-3 h-3 text-[#8b0101]" />
-                        <span>4K Film</span>
-                      </span>
-
-                      {item.videoDuration && (
-                        <span className="px-2.5 py-1 rounded-full crimson-gradient-bg text-white text-[10px] font-extrabold font-mono shadow-sm">
-                          {item.videoDuration}
+                    <>
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
+                        <span className="px-2.5 py-1 bg-[#2b0808]/80 backdrop-blur-sm text-[10px] uppercase font-semibold tracking-widest text-[#e7d9d1] flex items-center gap-1.5">
+                          <Video className="w-3 h-3" />
+                          4K Film
                         </span>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Play Button Overlay for Videos */}
-                  {item.type === 'video' && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/45 transition-colors">
-                      <div className="w-14 h-14 rounded-full crimson-gradient-bg p-[2px] transition-transform duration-300 group-hover:scale-110 shadow-2xl">
-                        <div className="w-full h-full bg-[#e7d9d1]/90 rounded-full flex items-center justify-center">
-                          <Play className="w-6 h-6 text-[#8b0101] fill-current ml-0.5" />
+                        {item.videoDuration && (
+                          <span className="px-2 py-1 bg-[#8b0101] text-[#e7d9d1] text-[10px] font-mono font-bold">
+                            {item.videoDuration}
+                          </span>
+                        )}
+                      </div>
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#2b0808]/20 group-hover:bg-[#2b0808]/40 transition-colors">
+                        <div className="w-14 h-14 rounded-full border border-[#e7d9d1]/80 bg-[#2b0808]/60 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <Play className="w-5 h-5 text-[#e7d9d1] fill-current ml-0.5" />
                         </div>
                       </div>
-                    </div>
+                    </>
                   )}
 
-                  {/* Hover Overlay Details */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2b0808] via-[#2b0808]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
-                    <span className="text-[#e7d9d1] text-[11px] font-bold uppercase tracking-widest mb-1">
+                  {/* Editorial Hover Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2b0808]/90 via-[#2b0808]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 p-5 flex flex-col justify-end">
+                    <span className="ed-label text-[10px] text-[#e7d9d1]/80 mb-1">
                       {item.category}
                     </span>
-                    <h3 className="text-xl font-syne font-bold text-white mb-2 line-clamp-1">
+                    <h3 className="font-vogue text-xl sm:text-2xl text-[#e7d9d1] leading-tight line-clamp-1">
                       {item.title}
                     </h3>
-                    
-                    {item.clientName && (
-                      <p className="text-[#e7d9d1]/90 text-xs mb-3 font-medium flex items-center gap-1">
-                        <span>Client:</span> {item.clientName}
-                      </p>
-                    )}
 
-                    <div className="flex items-center justify-between pt-3 border-t border-white/20 text-xs text-zinc-300">
-                      {item.exif?.location ? (
-                        <span className="flex items-center gap-1 text-[11px] text-[#e7d9d1]">
-                          <MapPin className="w-3 h-3 text-[#e7d9d1]" />
-                          {item.exif.location}
-                        </span>
-                      ) : (
-                        <span className="text-[11px] font-mono text-[#e7d9d1]">{item.gearUsed || 'Sony Cinema'}</span>
-                      )}
-
-                      <span className="text-[#e7d9d1] font-bold text-[11px] flex items-center gap-1">
-                        <Eye className="w-3.5 h-3.5" />
-                        View Project
+                    <div className="mt-3 pt-3 border-t border-[#e7d9d1]/20 flex items-center justify-between text-[11px] text-[#e7d9d1]/85">
+                      <span className="flex items-center gap-1 truncate max-w-[65%]">
+                        {item.exif?.location ? (
+                          <>
+                            <MapPin className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{item.exif.location}</span>
+                          </>
+                        ) : (
+                          <span className="truncate">{item.clientName || item.gearUsed || 'Swaroop Naik Films'}</span>
+                        )}
                       </span>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleLike(item.id);
+                        }}
+                        className="flex items-center gap-1 text-[#e7d9d1] hover:text-white transition-colors cursor-pointer"
+                        title="Appreciate frame"
+                      >
+                        <Heart className="w-3.5 h-3.5 fill-[#8b0101] text-[#e7d9d1]" />
+                        <span className="font-mono text-[11px]">{item.likesCount || 0}</span>
+                      </button>
                     </div>
                   </div>
                 </div>
-
-                {/* Card Bottom Meta */}
-                <div className="p-4 bg-white/95 border-t border-[#8b0101]/10 flex items-center justify-between">
-                  <div>
-                    <h4 className="text-sm font-syne font-bold text-[#2b0808] group-hover:text-[#8b0101] transition-colors line-clamp-1">
-                      {item.title}
-                    </h4>
-                    <p className="text-[11px] text-[#6b4b4b] line-clamp-1">
-                      {item.gearUsed || item.category}
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggleLike(item.id);
-                    }}
-                    className="p-2 rounded-full text-[#6b4b4b] hover:text-[#8b0101] hover:bg-[#8b0101]/10 transition-colors flex items-center gap-1 text-xs"
-                    title="Like photo"
-                  >
-                    <Heart className="w-4 h-4 fill-[#8b0101]/10 text-[#8b0101] hover:fill-[#8b0101] transition-colors" />
-                    <span className="text-[11px] font-mono font-bold text-[#2b0808]">{item.likesCount || 0}</span>
-                  </button>
-                </div>
-
-              </div>
+              </article>
             ))}
           </div>
         )}
 
+        {/* Bottom Editorial CTA */}
+        <div className="mt-14 text-center">
+          <a
+            href="#contact"
+            className="ed-pill border border-[#8b0101] text-[#8b0101] hover:bg-[#8b0101] hover:text-[#e7d9d1]"
+          >
+            <span>Commission Your Story</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </section>
   );

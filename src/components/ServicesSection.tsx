@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowUpRight } from 'lucide-react';
 import type { ServicePackage } from '../types';
 
 interface ServicesSectionProps {
@@ -9,82 +9,116 @@ interface ServicesSectionProps {
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ services, onSelectService }) => {
   return (
-    <section id="services" className="py-24 bg-[#e7d9d1] relative z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-5xl font-syne font-bold text-[#2b0808] tracking-tight mb-4">
-            SERVICES & <span className="gold-gradient-text">RATES</span>
-          </h2>
-          <p className="text-[#4a2929] text-sm sm:text-base font-normal">
-            Customized single-day and event packages for weddings, birthday shoots, and pre-wedding cinematic films.
+    <section id="services" className="py-24 sm:py-32 bg-[#e7d9d1] relative z-10 border-t border-[#8b0101]/15">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-10 border-b border-[#8b0101]/20">
+          <div>
+            <p className="ed-label text-[#8b0101] mb-3">Commissions &amp; Investment</p>
+            <h2 className="font-vogue font-normal text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[1.02] text-[#2b0808]">
+              Services &amp; <em className="italic font-normal text-[#8b0101]">Rates.</em>
+            </h2>
+          </div>
+
+          <p className="text-[#4a2929] text-sm sm:text-base max-w-md leading-relaxed">
+            Transparent single-day and event packages for weddings, birthday milestones, and pre-wedding cinema films.
           </p>
         </div>
 
-        {/* Packages Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((pkg) => (
-            <div
+        {/* Clean Editorial Packages Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
+          {services.map((pkg, idx) => (
+            <article
               key={pkg.id}
-              className={`glass-panel p-8 rounded-3xl relative flex flex-col justify-between transition-all duration-300 ${
+              className={`relative flex flex-col justify-between p-8 sm:p-10 transition-all duration-300 border ${
                 pkg.popular
-                  ? 'border-[#8b0101] shadow-2xl shadow-[#8b0101]/15 bg-white/95 -translate-y-2'
-                  : 'border-[#8b0101]/15 hover:border-[#8b0101]/40 shadow-sm bg-white/80'
+                  ? 'bg-[#2b0808] text-[#e7d9d1] border-[#2b0808] shadow-2xl'
+                  : 'bg-[#e7d9d1] text-[#2b0808] border-[#8b0101]/25 hover:border-[#8b0101]'
               }`}
             >
-              {pkg.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full crimson-gradient-bg text-white text-[10px] font-extrabold uppercase tracking-widest shadow-lg">
-                  Most Popular Package
-                </div>
-              )}
-
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[#8b0101]/10 text-[#8b0101] text-[10px] uppercase font-bold tracking-wider border border-[#8b0101]/20">
-                    {pkg.category}
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <span
+                    className={`ed-label text-[10px] ${
+                      pkg.popular ? 'text-[#e7d9d1]/75' : 'text-[#8b0101]'
+                    }`}
+                  >
+                    0{idx + 1} · {pkg.category}
                   </span>
-                  <span className="text-[#6b4b4b] text-xs font-mono font-bold">{pkg.duration}</span>
+                  {pkg.popular ? (
+                    <span className="ed-label text-[9px] px-3 py-1 bg-[#8b0101] text-[#e7d9d1]">
+                      Signature Choice
+                    </span>
+                  ) : (
+                    <span className="ed-label text-[10px] text-[#4a2929]">{pkg.duration}</span>
+                  )}
                 </div>
 
-                <h3 className="text-2xl font-syne font-bold text-[#2b0808] mb-2">{pkg.title}</h3>
-                <p className="text-[#4a2929] text-xs mb-6 leading-relaxed font-medium">{pkg.subtitle}</p>
+                <h3 className="font-vogue font-normal text-3xl sm:text-4xl leading-tight mb-3">
+                  {pkg.title}
+                </h3>
 
-                <div className="mb-8 pb-6 border-b border-[#8b0101]/15">
-                  <span className="text-[#6b4b4b] text-xs block uppercase tracking-wider font-bold mb-1">Package Price</span>
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-heading-bold font-bold text-[#8b0101]">{pkg.price}</span>
-                  </div>
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed mb-8 ${
+                    pkg.popular ? 'text-[#e7d9d1]/80' : 'text-[#4a2929]'
+                  }`}
+                >
+                  {pkg.subtitle}
+                </p>
+
+                <div
+                  className={`mb-8 pb-6 border-b ${
+                    pkg.popular ? 'border-[#e7d9d1]/20' : 'border-[#8b0101]/20'
+                  }`}
+                >
+                  <span
+                    className={`ed-label text-[10px] block mb-1.5 ${
+                      pkg.popular ? 'text-[#e7d9d1]/65' : 'text-[#4a2929]'
+                    }`}
+                  >
+                    Starting Investment · {pkg.duration}
+                  </span>
+                  <span
+                    className={`font-vogue text-4xl sm:text-5xl ${
+                      pkg.popular ? 'text-[#e7d9d1]' : 'text-[#8b0101]'
+                    }`}
+                  >
+                    {pkg.price}
+                  </span>
                 </div>
 
-                {/* Deliverables Checklist */}
-                <div className="space-y-3 mb-8 text-xs text-[#2b0808] font-medium">
-                  {pkg.deliverables.map((item, index) => (
-                    <div key={index} className="flex items-start gap-2.5">
-                      <div className="w-4 h-4 rounded-full bg-[#8b0101]/15 text-[#8b0101] flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-2.5 h-2.5 stroke-[3]" />
-                      </div>
-                      <span className="leading-snug">{item}</span>
-                    </div>
+                {/* Deliverables */}
+                <ul className="space-y-3.5 mb-10 text-xs sm:text-sm">
+                  {pkg.deliverables.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <Check
+                        className={`w-4 h-4 shrink-0 mt-0.5 ${
+                          pkg.popular ? 'text-[#e7d9d1]' : 'text-[#8b0101]'
+                        }`}
+                      />
+                      <span className={pkg.popular ? 'text-[#e7d9d1]/90' : 'text-[#2b0808]'}>
+                        {item}
+                      </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               <button
+                type="button"
                 onClick={() => onSelectService(pkg.title)}
-                className={`w-full py-3.5 rounded-full font-syne font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                className={`ed-pill w-full justify-center cursor-pointer border ${
                   pkg.popular
-                    ? 'crimson-gradient-bg text-white hover:brightness-110 shadow-lg shadow-[#8b0101]/25'
-                    : 'bg-white hover:bg-white/90 text-[#8b0101] border border-[#8b0101]/30 shadow-sm'
+                    ? 'bg-[#e7d9d1] text-[#2b0808] border-[#e7d9d1] hover:bg-[#8b0101] hover:text-[#e7d9d1] hover:border-[#8b0101]'
+                    : 'bg-transparent text-[#2b0808] border-[#8b0101]/50 hover:bg-[#8b0101] hover:text-[#e7d9d1] hover:border-[#8b0101]'
                 }`}
               >
-                <span>Book This Package</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Reserve This Package</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
-            </div>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Mail, Phone, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import type { ClientInquiry, SiteSettings } from '../types';
 
 interface ContactSectionProps {
@@ -17,14 +17,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     name: '',
     email: '',
     phone: '',
-    serviceType: selectedServicePreset || 'Wedding One day service',
+    serviceType: selectedServicePreset || 'Wedding One Day Service',
     eventDate: '',
+    dateFlexible: false,
     budgetRange: '₹64,999/-',
     location: '',
     message: ''
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [prevPreset, setPrevPreset] = useState(selectedServicePreset);
+
+  if (selectedServicePreset && selectedServicePreset !== prevPreset) {
+    setPrevPreset(selectedServicePreset);
+    setFormData((prev) => ({ ...prev, serviceType: selectedServicePreset }));
+  }
+
+  const cleanPhone = settings.phone.replace(/[^0-9]/g, '');
+
+  const buildWhatsAppUrl = () => {
+    const text = `Hi ${settings.photographerName}! I'm ${formData.name || 'enquiring'} regarding ${formData.serviceType}. Event Date: ${formData.dateFlexible ? 'Undecided / Flexible' : formData.eventDate || 'TBD'}. Location: ${formData.location || 'TBD'}. Budget: ${formData.budgetRange}. ${formData.message ? `Details: ${formData.message}` : ''}`;
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +53,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       email: formData.email,
       phone: formData.phone,
       serviceType: formData.serviceType,
-      eventDate: formData.eventDate,
+      eventDate: formData.dateFlexible ? 'Flexible' : formData.eventDate,
       budgetRange: formData.budgetRange,
       location: formData.location,
       message: formData.message,
@@ -52,217 +66,226 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#e7d9d1] relative z-10 border-t border-[#8b0101]/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Contact Details Left Column */}
+    <section
+      id="contact"
+      className="py-24 sm:py-32 bg-[#2b0808] text-[#e7d9d1] relative z-10 border-t border-[#8b0101]/40"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          {/* Left Editorial Invitation */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8b0101]/10 text-[#8b0101] border border-[#8b0101]/25 text-xs font-bold uppercase tracking-widest mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-[#8b0101]" />
-                <span>Reserve Your Date</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-syne font-bold text-[#2b0808] tracking-tight mb-4">
-                LET'S CREATE <span className="gold-gradient-text">TOGETHER</span>
+              <p className="ed-label text-[#e7d9d1]/65 mb-4">Reserve Your Celebration</p>
+              <h2 className="font-vogue font-normal text-5xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[1.0] text-[#e7d9d1]">
+                Let’s tell
+                <br />
+                <em className="italic font-normal text-[#e7d9d1]">your story.</em>
               </h2>
-              <p className="text-[#4a2929] text-sm leading-relaxed font-normal">
-                Currently accepting wedding cinema, pre-wedding trailers, birthday milestone shoots, and commercial brand commissions. Fill out the booking form to receive custom pricing proposal within 24 hours.
+            </div>
+
+            <div className="space-y-3 pt-2">
+              <a
+                href={`tel:${settings.phone}`}
+                className="block font-vogue text-2xl sm:text-3xl text-[#e7d9d1] hover:opacity-75 transition-opacity"
+              >
+                {settings.phone}
+              </a>
+              <a
+                href={`mailto:${settings.email}`}
+                className="block text-sm text-[#e7d9d1]/80 hover:text-white transition-colors"
+              >
+                {settings.email}
+              </a>
+              <p className="text-xs sm:text-sm text-[#e7d9d1]/65 leading-relaxed max-w-sm pt-2">
+                {settings.location}
               </p>
             </div>
-
-            {/* Direct Contact Cards */}
-            <div className="space-y-4">
-              <div className="glass-panel p-4 rounded-2xl border border-[#8b0101]/15 flex items-center gap-4 bg-white/80 shadow-sm">
-                <div className="w-10 h-10 rounded-full bg-[#8b0101]/10 text-[#8b0101] flex items-center justify-center shrink-0 border border-[#8b0101]/20">
-                  <Mail className="w-5 h-5 text-[#8b0101]" />
-                </div>
-                <div>
-                  <span className="text-[10px] text-[#6b4b4b] uppercase font-bold tracking-wider">Direct Mail</span>
-                  <a href={`mailto:${settings.email}`} className="text-[#2b0808] text-sm font-bold hover:text-[#8b0101] block">
-                    {settings.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="glass-panel p-4 rounded-2xl border border-[#8b0101]/15 flex items-center gap-4 bg-white/80 shadow-sm">
-                <div className="w-10 h-10 rounded-full bg-[#8b0101]/10 text-[#8b0101] flex items-center justify-center shrink-0 border border-[#8b0101]/20">
-                  <Phone className="w-5 h-5 text-[#8b0101]" />
-                </div>
-                <div>
-                  <span className="text-[10px] text-[#6b4b4b] uppercase font-bold tracking-wider">Mobile Number</span>
-                  <a href={`tel:${settings.phone}`} className="text-[#2b0808] text-sm font-bold hover:text-[#8b0101] block">
-                    {settings.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="glass-panel p-4 rounded-2xl border border-[#8b0101]/15 flex items-center gap-4 bg-white/80 shadow-sm">
-                <div className="w-10 h-10 rounded-full bg-[#8b0101]/10 text-[#8b0101] flex items-center justify-center shrink-0 border border-[#8b0101]/20">
-                  <MapPin className="w-5 h-5 text-[#8b0101]" />
-                </div>
-                <div>
-                  <span className="text-[10px] text-[#6b4b4b] uppercase font-bold tracking-wider">Studios & Locations</span>
-                  <span className="text-[#2b0808] text-sm font-bold block">{settings.location}</span>
-                </div>
-              </div>
-            </div>
-
           </div>
 
-          {/* Booking Inquiry Form Right Column */}
+          {/* Right Editorial Lead Form */}
           <div className="lg:col-span-7">
-            <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-[#8b0101]/20 shadow-xl bg-white/90">
-              
-              {submitted ? (
-                <div className="text-center py-12 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-500/40 text-emerald-800 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-10 h-10" />
-                  </div>
-                  <h3 className="font-syne font-bold text-2xl text-[#2b0808]">Inquiry Received!</h3>
-                  <p className="text-[#4a2929] text-sm max-w-md mx-auto font-medium">
-                    Thank you for reaching out. Swaroop Naik and Swaroopnaikfilms team will review your project details and respond via email/WhatsApp within 24 hours.
-                  </p>
+            {submitted ? (
+              <div className="border border-[#e7d9d1]/25 p-10 sm:p-14 text-center space-y-5">
+                <div className="w-14 h-14 rounded-full border border-[#e7d9d1]/40 text-[#e7d9d1] flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-7 h-7" />
+                </div>
+                <h3 className="font-vogue text-3xl sm:text-4xl text-[#e7d9d1]">
+                  Inquiry Received
+                </h3>
+                <p className="text-sm text-[#e7d9d1]/80 max-w-md mx-auto leading-relaxed">
+                  Thank you, {formData.name}. Swaroop Naik &amp; team have received your details and will respond within 24 hours.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-pill bg-[#e7d9d1] text-[#2b0808] hover:bg-[#8b0101] hover:text-[#e7d9d1]"
+                  >
+                    <span>Continue on WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                   <button
+                    type="button"
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({
                         name: '',
                         email: '',
                         phone: '',
-                        serviceType: 'Wedding One day service',
+                        serviceType: 'Wedding One Day Service',
                         eventDate: '',
+                        dateFlexible: false,
                         budgetRange: '₹64,999/-',
                         location: '',
                         message: ''
                       });
                     }}
-                    className="px-6 py-2.5 rounded-full bg-white hover:bg-white/90 text-[#8b0101] text-xs font-bold uppercase tracking-wider border border-[#8b0101]/30 shadow-sm"
+                    className="ed-pill border border-[#e7d9d1]/40 text-[#e7d9d1] hover:bg-[#e7d9d1]/10 cursor-pointer"
                   >
-                    Submit Another Inquiry
+                    Send Another
                   </button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <h3 className="font-syne font-bold text-xl text-[#2b0808] mb-2">Commission Inquiry</h3>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Your Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. Rahul & Neha"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] placeholder-[#805959] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Email Address *</label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="e.g. swaroopnaikfilms@gmail.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] placeholder-[#805959] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Phone Number</label>
-                      <input
-                        type="tel"
-                        placeholder="7038606182"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] placeholder-[#805959] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Service Required</label>
-                      <select
-                        value={formData.serviceType}
-                        onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                        className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
-                      >
-                        <option value="Wedding One day service">Wedding One day service (₹64,999/-)</option>
-                        <option value="Birthday Shoot - 3 to 4 hrs">Birthday Shoot - 3 to 4 hrs (₹12,999/-)</option>
-                        <option value="Pre Wedding One day service">Pre Wedding One day service (₹29,999/-)</option>
-                        <option value="Custom Project">Custom Project Commission</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Target Event Date</label>
-                      <input
-                        type="date"
-                        value={formData.eventDate}
-                        onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
-                        className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Select Package Price</label>
-                      <select
-                        value={formData.budgetRange}
-                        onChange={(e) => setFormData({ ...formData, budgetRange: e.target.value })}
-                        className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
-                      >
-                        <option value="₹12,999/-">₹12,999/- (Birthday Shoot)</option>
-                        <option value="₹29,999/-">₹29,999/- (Pre Wedding)</option>
-                        <option value="₹64,999/-">₹64,999/- (Wedding One day)</option>
-                        <option value="Custom">Custom Budget</option>
-                      </select>
-                    </div>
-                  </div>
-
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Event Location / City</label>
+                    <label className="ed-label text-[10px] text-[#e7d9d1]/75 block mb-2">
+                      Your Name *
+                    </label>
                     <input
                       type="text"
-                      placeholder="e.g. Shriwardhan, Mumbai, Kokan, Goa..."
-                      value={formData.location}
-                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] placeholder-[#805959] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
+                      required
+                      placeholder="First name or both your names"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full bg-[#e7d9d1]/[0.04] border border-[#e7d9d1]/30 rounded-lg px-4 py-3 text-sm text-[#e7d9d1] placeholder-[#e7d9d1]/45 focus:outline-none focus:border-[#e7d9d1]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs text-[#4a2929] uppercase font-bold block mb-1">Project Details & Vision</label>
-                    <textarea
-                      rows={4}
-                      placeholder="Tell us about your story, timeline, preferred aesthetic, or specific requirements..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-white border border-[#8b0101]/25 rounded-xl px-4 py-3 text-xs text-[#2b0808] placeholder-[#805959] focus:outline-none focus:border-[#8b0101] shadow-sm font-medium"
+                    <label className="ed-label text-[10px] text-[#e7d9d1]/75 block mb-2">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="you@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-[#e7d9d1]/[0.04] border border-[#e7d9d1]/30 rounded-lg px-4 py-3 text-sm text-[#e7d9d1] placeholder-[#e7d9d1]/45 focus:outline-none focus:border-[#e7d9d1]"
                     />
                   </div>
+                </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="ed-label text-[10px] text-[#e7d9d1]/75 block mb-2">
+                      Celebration / Package
+                    </label>
+                    <select
+                      value={formData.serviceType}
+                      onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
+                      className="w-full bg-[#2b0808] border border-[#e7d9d1]/30 rounded-lg px-4 py-3 text-sm text-[#e7d9d1] focus:outline-none focus:border-[#e7d9d1]"
+                    >
+                      <option value="Wedding One Day Service">Wedding One Day Service (₹64,999/-)</option>
+                      <option value="Pre Wedding One Day Service">Pre Wedding One Day Service (₹29,999/-)</option>
+                      <option value="Birthday Shoot">Birthday Shoot — 3 to 4 hrs (₹12,999/-)</option>
+                      <option value="Custom Project">Custom Multi-Day / Commercial</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="ed-label text-[10px] text-[#e7d9d1]/75 block mb-2">
+                      Phone / WhatsApp
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="+91 70386 06182"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full bg-[#e7d9d1]/[0.04] border border-[#e7d9d1]/30 rounded-lg px-4 py-3 text-sm text-[#e7d9d1] placeholder-[#e7d9d1]/45 focus:outline-none focus:border-[#e7d9d1]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="ed-label text-[10px] text-[#e7d9d1]/75 block mb-2">
+                      Event Date
+                    </label>
+                    <input
+                      type="date"
+                      disabled={formData.dateFlexible}
+                      value={formData.eventDate}
+                      onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
+                      className="w-full bg-[#e7d9d1]/[0.04] border border-[#e7d9d1]/30 rounded-lg px-4 py-3 text-sm text-[#e7d9d1] focus:outline-none focus:border-[#e7d9d1] disabled:opacity-40 [color-scheme:dark]"
+                    />
+                    <label className="inline-flex items-center gap-2 mt-2.5 text-xs text-[#e7d9d1]/75 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={formData.dateFlexible}
+                        onChange={(e) => setFormData({ ...formData, dateFlexible: e.target.checked })}
+                        className="accent-[#8b0101] w-4 h-4"
+                      />
+                      <span>Date undecided</span>
+                    </label>
+                  </div>
+
+                  <div>
+                    <label className="ed-label text-[10px] text-[#e7d9d1]/75 block mb-2">
+                      Location <span className="normal-case opacity-60 tracking-normal">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="City or venue (e.g. Mumbai, Kokan)"
+                      value={formData.location}
+                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                      className="w-full bg-[#e7d9d1]/[0.04] border border-[#e7d9d1]/30 rounded-lg px-4 py-3 text-sm text-[#e7d9d1] placeholder-[#e7d9d1]/45 focus:outline-none focus:border-[#e7d9d1]"
+                    />
+                  </div>
+                </div>
+
+                <details className="border-y border-[#e7d9d1]/20 py-4 group">
+                  <summary className="ed-label text-[11px] text-[#e7d9d1]/85 cursor-pointer list-none flex items-center justify-between">
+                    <span>Add a note or extra dates</span>
+                    <span className="text-base leading-none group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <div className="pt-4">
+                    <textarea
+                      rows={3}
+                      placeholder="Tell us about your events, guest count, or anything special you have in mind..."
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full bg-[#e7d9d1]/[0.04] border border-[#e7d9d1]/30 rounded-lg px-4 py-3 text-sm text-[#e7d9d1] placeholder-[#e7d9d1]/45 focus:outline-none focus:border-[#e7d9d1]"
+                    />
+                  </div>
+                </details>
+
+                <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-full font-syne font-bold text-xs uppercase tracking-wider text-white crimson-gradient-bg hover:brightness-110 shadow-xl shadow-[#8b0101]/25 flex items-center justify-center gap-2"
+                    className="ed-pill bg-[#e7d9d1] text-[#2b0808] hover:bg-[#8b0101] hover:text-[#e7d9d1] border border-[#e7d9d1] hover:border-[#8b0101] cursor-pointer"
                   >
-                    <Send className="w-4 h-4" />
-                    Send Booking Inquiry
+                    <span>Send Booking Inquiry</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
-                </form>
-              )}
 
-            </div>
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-pill border border-[#e7d9d1]/45 text-[#e7d9d1] hover:bg-[#e7d9d1]/10"
+                  >
+                    <span>Chat on WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </form>
+            )}
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { EditorialIntro } from './components/EditorialIntro';
+import { FeaturedStories } from './components/FeaturedStories';
 import { PortfolioGrid } from './components/PortfolioGrid';
 import { LightboxModal } from './components/LightboxModal';
 import { VideoPlayerModal } from './components/VideoPlayerModal';
@@ -172,6 +174,9 @@ export function App() {
           onOpenBookingModal={() => setIsBookingModalOpen(true)}
         />
 
+        {/* Editorial Studio Manifesto */}
+        <EditorialIntro settings={settings} />
+
         {/* Master Portfolio Gallery */}
         <PortfolioGrid
           mediaItems={mediaItems}
@@ -180,13 +185,19 @@ export function App() {
           onToggleLike={handleToggleLike}
         />
 
-        {/* Before / After Color Grading Slider */}
-        <BeforeAfterSlider />
+        {/* Featured Editorial Stories Slider */}
+        <FeaturedStories
+          mediaItems={mediaItems}
+          onSelectPhoto={(item) => setSelectedPhoto(item)}
+        />
 
         {/* Videographer 4K Cinema Showreel */}
         <ShowreelSection
           onOpenShowreel={() => setSelectedVideo(showreelVideoItem)}
         />
+
+        {/* Before / After Color Grading Slider */}
+        <BeforeAfterSlider />
 
         {/* Services & Pricing */}
         <ServicesSection
